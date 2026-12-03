@@ -70,6 +70,9 @@ alias diff='diff --color=auto'
 alias ip='ip -c'
 alias oc='opencode --prompt'
 
+# --- shared aliases/functions (managed in dots/bash/.bash_aliases) ---
+[[ -f "$HOME/.bash_aliases" ]] && source "$HOME/.bash_aliases"
+
 # --- prompt ---
 #PROMPT='%F{47}%n%F{156}@%F{227}%m %F{231}%1~ > %f'
 case "${HOST%%.*}" in

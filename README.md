@@ -212,6 +212,25 @@ requires, so Hyprland ≥ 0.55 is required.
   chmod 600 "$CONFIG_HOME/whisper/groq-key"
   ```
 
+  Dictation events and transcripts are appended to
+  `${XDG_STATE_HOME:-$HOME/.local/state}/whisper/whisper.log` (mode 0600), so a
+  failed paste can still be recovered from the log. The file persists across
+  reboots and contains sensitive transcript text.
+
+  - `Super+M` starts/stops dictation and types the transcript into the focused
+    window. The Waybar microphone icon appears only once the input source is
+    ready; a spinner is shown while a Bluetooth headset switches from A2DP to
+    HFP.
+  - `Super+Shift+M` starts/stops clipboard dictation; the transcript is copied
+    instead of typed. Paste with `Ctrl+V` (or `Ctrl+Shift+V` in terminals). The
+    Waybar icon shows a clipboard while that transcript is still in the
+    clipboard. Either key stops an active recording; the mode is chosen when it
+    starts.
+  - `Super+Ctrl+M` starts/stops paste dictation; it copies the transcript and
+    sends `Ctrl+Shift+V` in terminals or `Ctrl+V` elsewhere. It pastes into
+    whichever window is focused when transcription finishes, and the clipboard
+    keeps the transcript for a manual paste if needed.
+
 Reboot and everything should be nice:
 
 ```bash
