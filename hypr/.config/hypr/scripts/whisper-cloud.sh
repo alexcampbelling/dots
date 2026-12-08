@@ -1,13 +1,19 @@
 #!/usr/bin/env bash
 set -euo pipefail
+umask 077
 
 WAV_FILE="$1"
-: "${XDG_RUNTIME_DIR:?XDG_RUNTIME_DIR is required}"
-STATE_DIR="$XDG_RUNTIME_DIR/whisper"
-mkdir -p "$STATE_DIR"
-chmod 700 "$STATE_DIR"
-LOG="$STATE_DIR/whisper.log"
+# Transcript history is persistent across reboots/logouts.
+LOG_DIR="${XDG_STATE_HOME:-$HOME/.local/state}/whisper"
+mkdir -p "$LOG_DIR"
+chmod 700 "$LOG_DIR"
+LOG="$LOG_DIR/whisper.log"
 CONFIG_HOME="${XDG_CONFIG_HOME:-$HOME/.config}"
+
+# Keep existing logs owner-only too (older versions created them 0644).
+if [ -e "$LOG" ]; then
+    chmod 600 "$LOG" 2>/dev/null || true
+fi
 KEY_DIR="$CONFIG_HOME/whisper"
 KEY_FILE="$KEY_DIR/groq-key"
 

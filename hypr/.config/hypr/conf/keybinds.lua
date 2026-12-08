@@ -82,8 +82,12 @@ end
 hl.bind(mainMod .. " + Tab",        hl.dsp.focus({ workspace = "m+1" }))
 hl.bind(mainMod .. " + SHIFT + Tab", hl.dsp.focus({ workspace = "m-1" }))
 
--- Whisper speech-to-text: Super+M starts and stops recording.
-hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(SCRIPTS .. "/whisper-toggle.sh"))
+-- Whisper speech-to-text: Super+M types, Super+Shift+M copies to clipboard,
+-- Super+Ctrl+M copies and pastes. Either key stops an active recording; the
+-- mode is chosen when it starts.
+hl.bind(mainMod .. " + M", hl.dsp.exec_cmd(SCRIPTS .. "/whisper-toggle.sh type"))
+hl.bind(mainMod .. " + SHIFT + M", hl.dsp.exec_cmd(SCRIPTS .. "/whisper-toggle.sh clipboard"))
+hl.bind(mainMod .. " + CTRL + M", hl.dsp.exec_cmd(SCRIPTS .. "/whisper-toggle.sh paste"))
 
 -- Screenshot menu
 hl.bind("Print", hl.dsp.exec_cmd(SCRIPTS .. "/screenshot-menu.sh"))

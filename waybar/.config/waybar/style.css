@@ -182,8 +182,10 @@ window#waybar {
 
 #custom-whisper { margin: 0 3px; font-size: 16px; min-width: 28px }
 #custom-whisper.inactive   { color: @fg-inactive; padding: 0px 7px 0px 0px; }
+#custom-whisper.preparing  { color: @color-transcribing; background-color: @color-transcribe-bg; border-color: @color-transcribe-bd; }
 #custom-whisper.recording  { color: @color-recording; background-color: @color-recording-bg; border-color: @color-recording-bd; }
 #custom-whisper.transcribing { color: @color-transcribing; background-color: @color-transcribe-bg; border-color: @color-transcribe-bd; }
+#custom-whisper.clipboard  { color: @color-clipboard; background-color: @color-clipboard-bg; border-color: @color-clipboard-bd; }
 #custom-whisper.error      { color: @fg-minimized; }
 
 /* ================================================================
