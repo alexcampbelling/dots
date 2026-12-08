@@ -33,6 +33,7 @@ Package map (one line each):
 | `waybar/` | Waybar config (`config.jsonc`, `style.css`, `modules.json`, scripts) |
 | `dunst/`, `rofi/`, `kitty/`, `lazygit/`, `Thunar/`, `xfce4/`, `waypaper/` | Respective app configs |
 | `vicinae/` | Launcher (Super+Space); Wi-Fi chooser via `network-cli-tool: nmcli` |
+| `opencircle/` | OpenCircle config (stowed). The binary and desktop entries come from `packages/opencircle/install.sh` during `desktop` installs when cargo is available |
 | `gtk-3.0/`, `fontconfig/`, `mimeapps.list/` | GTK settings, font config, default apps |
 | `theme/` | `tokens.css` + `tokens.rasi` (shared colors) |
 | `icons/` | AlexIcons icon theme (below) |

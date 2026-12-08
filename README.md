@@ -23,6 +23,7 @@ TUI/CLI tools and scripts these dots ship, to remind me what is there:
 - `lazygit` — git in a TUI
 - `bat` — a prettier `cat` (syntax highlighting, line numbers)
 - `idle-pause.sh 15` — pause hypridle's lock/suspend for N minutes (15 = 15 min), auto-resumes; a vicinae script command (Super+Space → search "idle"), uses `systemd-inhibit` so idle restarts cleanly on resume; pair with the `Cancel Idle Pause` vicinae command to end it early
+- `OpenCircle` — Circle to Search for the desktop (`Super+Shift+Space`): freeze the screen, select an area, then search, copy text, translate, snip/annotate or ask AI. Installed with the `desktop` profile by building a pinned upstream with a local Wayland multi-monitor patch; needs Rust (the `code` profile provides `rustup`). Rebuild with `OPENCIRCLE_FORCE=1 bash packages/opencircle/install.sh`.
 - `gitleaks` — secret scanner; the repo's pre-push hook (`.githooks/pre-push`) runs it on every push and blocks secrets from reaching GitHub unless you explicitly type `I understand` to override
 
 ## Fresh installation

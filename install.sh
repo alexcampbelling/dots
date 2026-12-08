@@ -11,6 +11,8 @@ readonly PROFILE_ROOT="$REPO_ROOT/packages/profiles"
 readonly DEFAULT_WALLPAPER="$REPO_ROOT/assets/wallpapers/pillars.jpg"
 readonly SDDM_INSTALLER="$REPO_ROOT/sddm-silent/install.sh"
 readonly SDDM_DROP_IN_TEMPLATE="$REPO_ROOT/sddm-silent/configs/90-dots-silent.conf"
+readonly OPENCIRCLE_INSTALLER="$REPO_ROOT/packages/opencircle/install.sh"
+readonly OPENCIRCLE_PATCH="$REPO_ROOT/packages/opencircle/wayland-monitor-crop.patch"
 readonly NETWORK_CONFLICT_UNITS=(
   systemd-networkd.service dhcpcd.service connman.service netctl.service wicd.service
   iwd.service
@@ -247,6 +249,8 @@ validate_repository_inputs() {
   [[ -r "$DEFAULT_WALLPAPER" ]] || die "Default wallpaper is missing: ${DEFAULT_WALLPAPER#$REPO_ROOT/}"
   [[ -f "$SDDM_INSTALLER" ]] || die "SDDM theme installer is missing: ${SDDM_INSTALLER#$REPO_ROOT/}"
   [[ -r "$SDDM_DROP_IN_TEMPLATE" ]] || die "SDDM drop-in template is missing: ${SDDM_DROP_IN_TEMPLATE#$REPO_ROOT/}"
+  [[ -f "$OPENCIRCLE_INSTALLER" ]] || die "OpenCircle installer is missing: ${OPENCIRCLE_INSTALLER#$REPO_ROOT/}"
+  [[ -r "$OPENCIRCLE_PATCH" ]] || die "OpenCircle patch is missing: ${OPENCIRCLE_PATCH#$REPO_ROOT/}"
 
   for package in "${stow_packages[@]}"; do
     [[ -d "$REPO_ROOT/$package" ]] || die "Stow package directory is missing: $package"
@@ -310,6 +314,7 @@ print_dry_run() {
   if contains rustup "${pacman_packages[@]}"; then
     printf '    Rustup: configure stable as the default toolchain only when none is configured.\n'
   fi
+  printf '    OpenCircle: build the pinned upstream with the Wayland monitor-crop patch when cargo is available; install ~/.local/bin/opencircle and seed its desktop entries.\n'
   if [[ -f "$REPO_ROOT/.githooks/pre-push" ]]; then
     printf '    Gitleaks hook: point core.hooksPath at .githooks so pushes are scanned for secrets.\n'
   fi
@@ -456,6 +461,13 @@ ensure_rustup_default_toolchain() {
 
   log "Configuring Rustup stable toolchain"
   rustup default stable
+}
+
+install_opencircle() {
+  [[ -f "$OPENCIRCLE_INSTALLER" ]] || die "OpenCircle installer is missing: ${OPENCIRCLE_INSTALLER#$REPO_ROOT/}"
+
+  log "Checking the patched OpenCircle build"
+  bash "$OPENCIRCLE_INSTALLER"
 }
 
 assert_no_unmanaged_typescript() {
@@ -716,6 +728,9 @@ print_summary() {
     printf '    Services: NetworkManager=%s, Bluetooth=%s, UFW=%s, CUPS=%s, Avahi=%s, Tailscale=%s, SDDM+graphical.target=%s, Syncthing=%s, ydotoold=%s\n' \
       "$enable_networkmanager" "$enable_bluetooth" "$enable_ufw" "$enable_cups" "$enable_avahi" "$enable_tailscale" "$enable_sddm" "$enable_syncthing" "$enable_ydotool"
   fi
+  if [[ -x "$HOME/.local/bin/opencircle" ]]; then
+    printf '    OpenCircle: patched build at ~/.local/bin/opencircle; auto-update is off so the patch survives.\n'
+  fi
   printf '    PipeWire and WirePlumber start in your graphical user session.\n'
   printf '    Check README.md for hardware-driver and monitor-layout setup.\n'
   printf '    Configure the optional Groq key using the secure README instructions.\n'
@@ -756,6 +771,7 @@ main() {
   ensure_multilib_for_selected_packages
   install_packages
   ensure_rustup_default_toolchain
+  install_opencircle
 
   # These preserve existing per-machine files; Stow owns only the listed
   # repository directories, not every top-level directory.

@@ -25,6 +25,10 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + B",      hl.dsp.exec_cmd(browser))
 hl.bind(mainMod .. " + E",      hl.dsp.exec_cmd(fileManager))
 hl.bind(mainMod .. " + SPACE",  hl.dsp.exec_cmd(menu))
+-- OpenCircle Circle to Search (freeze screen, select an area, then act).
+-- Bound directly here instead of relying on the GlobalShortcuts portal.
+-- Full path: Hyprland's PATH does not include ~/.local/bin.
+hl.bind(mainMod .. " + SHIFT + SPACE", hl.dsp.exec_cmd("~/.local/bin/opencircle capture"))
 
 -- Windows
 -- Dwindle layout split controls

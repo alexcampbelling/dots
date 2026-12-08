@@ -1,0 +1,10 @@
+[Desktop Entry]
+# Seeded by Alex's dots when OpenCircle is installed. OpenCircle also writes
+# its own copy (with an absolute Exec) when this file is absent.
+Type=Application
+Name=OpenCircle
+Comment=Circle anything on screen
+Exec=sh -c "exec $HOME/.local/bin/opencircle"
+Icon=com.opencircle.app
+Terminal=false
+X-GNOME-Autostart-enabled=true

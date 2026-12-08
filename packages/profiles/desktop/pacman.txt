@@ -76,3 +76,13 @@ exo
 brightnessctl
 xdg-utils
 jq
+
+# OpenCircle is built from source by packages/opencircle/install.sh during
+# desktop installs when Rust/cargo is available (the code profile provides rustup).
+gtk3
+libxkbcommon
+libxcb
+libxrandr
+dbus
+wayland
+xdotool
